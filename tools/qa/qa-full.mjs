@@ -69,24 +69,37 @@ try {
   });
   check('6. Toggles visibilidad (5, conmutan)', tg.n === 5 && tg.toggled, tg.n + ' filas');
 
-  // 7. presets + pausa + invertir
+  // 7. presets + pausa + invertir (blindado: pausa ANTES de leer la fecha
+  // para evitar la carrera del límite de día, y verificación del click vía
+  // clase .active con reintento — el click programático se pierde a veces)
   const time = await page.evaluate(async () => {
-    const d0 = document.getElementById('hud-date').textContent;
-    document.getElementById('btn-pause').click();
+    const pauseBtn = document.getElementById('btn-pause');
+    const revBtn = document.getElementById('btn-reverse');
+    const date = () => document.getElementById('hud-date').textContent;
+    const clickUntil = (btn, wantActive) => {
+      for (let i = 0; i < 3; i++) {
+        btn.click();
+        if (btn.classList.contains('active') === wantActive) return true;
+      }
+      return false;
+    };
+    const pausedOn = clickUntil(pauseBtn, true);
+    await new Promise((r) => setTimeout(r, 300));
+    const d0 = date(); // ya congelado: sin carrera de cambio de día
     await new Promise((r) => setTimeout(r, 1200));
-    const dPaused = document.getElementById('hud-date').textContent;
-    document.getElementById('btn-pause').click();
+    const dPaused = date();
+    clickUntil(pauseBtn, false); // reanudar
     await new Promise((r) => setTimeout(r, 1200));
-    const dRun = document.getElementById('hud-date').textContent;
-    document.getElementById('btn-reverse').click();
-    await new Promise((r) => setTimeout(r, 1200));
-    const dRev = document.getElementById('hud-date').textContent;
-    document.getElementById('btn-reverse').click();
-    return { d0, dPaused, dRun, dRev };
+    const dRun = date();
+    const revOn = clickUntil(revBtn, true);
+    await new Promise((r) => setTimeout(r, 1500));
+    const dRev = date();
+    clickUntil(revBtn, false); // restaurar sentido
+    return { pausedOn, d0, dPaused, dRun, revOn, dRev };
   });
-  check('7. Pausa congela fecha', time.d0 === time.dPaused, time.d0 + ' → ' + time.dPaused);
+  check('7. Pausa congela fecha', time.pausedOn && time.d0 === time.dPaused, time.d0 + ' → ' + time.dPaused);
   check('7b. Reanudar avanza', time.d0 !== time.dRun);
-  check('7c. Invertir retrocede', time.dRun !== time.dRev);
+  check('7c. Invertir retrocede', time.revOn && time.dRun !== time.dRev);
 
   // 8. presets de velocidad activan
   await page.evaluate(() => document.querySelector('[data-preset="month"]')?.click());

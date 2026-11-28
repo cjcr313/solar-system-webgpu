@@ -4,6 +4,45 @@ Todos los cambios notables de este proyecto se documentan aquí.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
+## [1.7.0] — 2026-11-28
+
+### Added
+- **Volumetría de colas de cometas** (ROADMAP #1): capa de partículas con
+  quads instanciados (PlaneGeometry billboardados a cámara desde CPU) sobre
+  las colas iónica y de polvo — 170 puffs iónicos elongados + 140 de polvo
+  por cometa, con textura gaussiana sin borde duro, dispersión cónica que se
+  ensancha desde el núcleo y ruido animado por instancia (instanceColor con
+  parpadeo de dos frecuencias y deriva angular lenta). Bordes difusos y
+  parallax real en macro, sin point-sprites (gl_PointCoord no existe en WGSL)
+  y sin nodos por-fragmento frágiles entre backends.
+- Verificación por análisis de píxeles con A/B determinista (OFF capturado
+  exactamente un período del "breathe" después del ON): +70 484 px de glow
+  aditivo, 0 px de resta (haces en la misma fase), picos sin saturar
+  (242/255) y perfiles longitudinales suaves (ion 241→39, polvo 177→45).
+  60 fps en WebGPU real con la capa activa.
+- QA E2E `tools/qa/comets-volumetry.mjs` + analizador de píxeles
+  `tools/qa/analyze_volumetry.py` (veredicto numérico, no por visión).
+- Hook `window.__solarVolumetry(on/off)` para QA y dispositivos lentos.
+
+### Fixed
+- Flake intermitente del QA full (checks 7/7c, ~1 de cada 3 corridas): la
+  fecha se leía ANTES de pausar (carrera en el límite de día) y el click
+  programático podía perderse. Ahora se pausa primero, se verifica vía clase
+  `.active` con reintento. 3/3 corridas 20/20 tras el blindaje.
+- CHANGELOG y ROADMAP retro-documentados con v1.6.0/v1.6.1, que habían
+  quedado sin registrar.
+
+## [1.6.1] — 2026-11-21
+
+(retro-documentado) Corte interior octante 3D volumétrico, flujo guiado de
+capas y blindaje de arranque ante fallos de backend.
+
+## [1.6.0] — 2026-11-21
+
+(retro-documentado) Rigor científico, correcciones gráficas/UX, capas
+educativas del corte interior, date-picker de viaje temporal y responsive
+móvil.
+
 ## [1.5.2] — 2026-11-21
 
 ### Fixed
