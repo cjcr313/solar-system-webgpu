@@ -5,6 +5,7 @@ import './styles.css';
 import { createRenderer, configureRenderer } from './core/renderer';
 import { simStore } from './core/store';
 import { Simulation } from './core/simulation';
+import { setCometVolumetry } from './scene/Comets';
 import { HUD } from './ui/hud';
 import { DetailsPanel } from './ui/detailsPanel';
 
@@ -46,6 +47,9 @@ async function boot(): Promise<void> {
   // Hook mínimo para pruebas E2E (fecha simulada en días desde J2000)
   (window as unknown as { __solarSetDate: (d: number) => void }).__solarSetDate = (d: number) =>
     simStore.getState().setSimDays(d);
+  // Capa volumétrica de colas de cometas (QA / dispositivos lentos)
+  (window as unknown as { __solarVolumetry: (on: boolean) => void }).__solarVolumetry =
+    (on: boolean) => setCometVolumetry(on);
   console.info(
     `[solar-system] Backend: ${backend.toUpperCase()} · asteroides: 105 000 · cometas: 4 · listo ✅`
   );
