@@ -7,7 +7,7 @@ marca. Regla: máximo 1 feature por semana, nunca romper main.
 | # | Estado | Versión objetivo | Ítem | Notas |
 |---|--------|------------------|------|-------|
 | 1 | ✅ hecho (v1.7.0) | 1.7.0 | **Volumetría de colas de cometas** | Quads instanciados (InstancedMesh + PlaneGeometry) billboardados a cámara, textura gaussiana + ruido animado por instancia vía instanceColor (CPU, no shader: más seguro entre backends). Verificado por píxeles: +70k px de glow aditivo en macro, A/B determinista por período de breathe. | 
-| 2 | pendiente | 1.8.0 | **Selector de fecha (viaje temporal)** | Base YA hecha en v1.6.0 (date-picker → setSimDays). Faltan los presets: perihelios de Halley (feb 1986 / jul 2061), eclipses conocidos. |
+| 2 | pendiente | 1.8.0 | **Selector de fecha (viaje temporal)** | `date-picker`, botón `Hoy` y perihelios de Halley (`feb 1986` / `jul 2061`) ya hechos en v1.6.0. Quedan pendientes eclipses conocidos y otros hitos históricos (Voyager 2, Philae, New Horizons). |
 | 3 | pendiente | 1.9.0 | **Tour guiado cinematográfico** | Secuencia: Sol → planetas → cometas con paneo automático + ficha narrada por parada. Botón ▶ Tour, saltar/parar. |
 | 4 | pendiente | 2.0.0 | **Captura de imagen compartible** | Botón 📷 → PNG del canvas (render extra con preserveDrawingBuffer o copyTextureToTexture→canvas) + marca "solar-system-webgpu · fecha simulada". Descarga directa. |
 | 5 | pendiente | 2.1.0 | **Modo científico pro** | Panel con datos observacionales: magnitud aparente, distancia a la Tierra en vivo (AU + min-luz), tamaño angular desde la Tierra. Efemérides aproximadas desde los propios elementos keplerianos. |

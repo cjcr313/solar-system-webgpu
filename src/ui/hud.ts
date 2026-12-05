@@ -76,7 +76,7 @@ export class HUD {
 
       <!-- ===== Panel izquierdo (colapsable) ===== -->
       <button id="panel-open-btn" aria-label="Mostrar controles" class="glass icon-btn panel-hidden pointer-events-auto absolute top-20 left-3 z-20 max-sm:top-14 max-sm:left-2" title="Mostrar controles (H)">${icon(ICONS.panelLeftOpen)}</button>
-      <div id="hud-panel" class="glass pointer-events-auto absolute top-20 left-3 z-20 max-h-[calc(100vh-11rem)] w-64 overflow-y-auto rounded-xl p-3 transition-[transform,opacity] duration-300 max-sm:top-14 max-sm:left-2 max-sm:max-h-[calc(100vh-10rem)] max-sm:w-[calc(100vw-16px)] max-sm:max-w-72">
+      <div id="hud-panel" class="glass pointer-events-auto absolute top-20 left-3 z-20 max-h-[calc(100vh-11rem)] w-64 overflow-y-auto rounded-xl p-3 transition-[transform,opacity] duration-300 max-sm:top-14 max-sm:left-2 max-sm:max-h-[calc(100vh-11.5rem)] max-sm:w-[calc(100vw-16px)] max-sm:max-w-72">
           <div class="mb-3 flex items-center justify-between border-b border-slate-700/50 pb-2">
             <span class="font-mono text-[10px] font-semibold tracking-widest text-slate-400 uppercase">Controles</span>
             <button id="panel-close-btn" aria-label="Ocultar controles" class="icon-btn h-7 w-7" title="Ocultar panel (H)">${icon(ICONS.panelLeftClose, 'w-3.5 h-3.5')}</button>
@@ -143,17 +143,17 @@ export class HUD {
 
       <!-- ===== Barra inferior ===== -->
       <div class="pointer-events-none flex justify-center p-3 max-sm:p-2">
-        <div class="glass pointer-events-auto fade-in flex flex-wrap items-center justify-center gap-3 rounded-xl px-4 py-2.5 max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-1.5">
-          <div class="flex items-center gap-1.5">
+        <div id="time-bar" class="glass pointer-events-auto fade-in flex flex-wrap items-center justify-center gap-3 rounded-xl px-4 py-2.5 max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-1.5">
+          <div class="flex items-center gap-1.5 max-sm:order-1">
             <button id="btn-reverse" aria-label="Invertir sentido del tiempo" class="icon-btn max-sm:h-8 max-sm:w-8" title="Invertir tiempo">${icon(ICONS.rewind)}</button>
             <button id="btn-pause" aria-label="Pausa o reanudar" class="icon-btn max-sm:h-8 max-sm:w-8" title="Pausa / Reproducir (Espacio)">${icon(ICONS.pause)}</button>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-1">
+          <div class="flex flex-wrap items-center justify-center gap-1 max-sm:order-3 max-sm:w-full">
             ${Object.entries(SPEED_PRESETS)
-              .map(([k, v]) => `<button data-preset="${k}" class="hud-btn preset-btn max-sm:px-2 max-sm:py-1 max-sm:text-[11px]">${v.label}</button>`)
+              .map(([k, v]) => `<button data-preset="${k}" class="hud-btn preset-btn max-sm:px-1.5 max-sm:py-1 max-sm:text-[10px]">${v.label}</button>`)
               .join('')}
           </div>
-          <div class="font-mono text-xs text-cyan-200 max-sm:text-[11px]" id="speed-label">1 día/s</div>
+          <div class="font-mono text-xs text-cyan-200 max-sm:order-2 max-sm:text-[11px]" id="speed-label">1 día/s</div>
         </div>
       </div>
     </div>`;

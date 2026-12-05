@@ -31,7 +31,7 @@ export class DetailsPanel {
     this.root = document.createElement('div');
     this.root.id = 'details-panel';
     this.root.className =
-      'glass fade-in pointer-events-auto fixed top-16 right-3 z-30 hidden max-h-[calc(100vh-140px)] w-[340px] flex-col overflow-hidden rounded-xl max-sm:inset-x-2 max-sm:top-auto max-sm:right-auto max-sm:bottom-24 max-sm:w-auto max-sm:max-h-[46vh]';
+      'glass fade-in pointer-events-auto fixed top-16 right-3 z-30 hidden max-h-[calc(100vh-140px)] w-[340px] flex-col overflow-hidden rounded-xl max-sm:left-2 max-sm:right-2 max-sm:top-auto max-sm:bottom-28 max-sm:w-auto max-sm:max-h-[44vh]';
     document.getElementById('hud-root')!.appendChild(this.root);
 
     this.liveTimer = window.setInterval(() => this.refreshLiveTelemetry(), 400);
