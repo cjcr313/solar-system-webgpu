@@ -79,11 +79,10 @@ export function setCometVolumetry(on: boolean): void {
 const ION_PUFFS = 170;
 const DUST_PUFFS = 140;
 
-/**
- * Textura "puff" radial: caída gaussiana desde el centro, sin borde duro.
- * Es la clave de los bordes difusos de la capa volumétrica.
- */
+/** Textura "puff" radial compartida: caída gaussiana desde el centro, sin borde duro. */
+let sharedPuffTex: THREE.CanvasTexture | null = null;
 function puffTexture(size = 64): THREE.CanvasTexture {
+  if (sharedPuffTex) return sharedPuffTex;
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d')!;
@@ -106,6 +105,7 @@ function puffTexture(size = 64): THREE.CanvasTexture {
   tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
   tex.generateMipmaps = false;
   tex.minFilter = THREE.LinearFilter;
+  sharedPuffTex = tex;
   return tex;
 }
 
@@ -510,7 +510,9 @@ export class CometFX {
 
     // --- Capa volumétrica: puffs instanciados billboard a cámara ---
     if (showTails) {
-      const viewDir = this.viewDir.copy(cameraRelPos).normalize();
+      const viewDir = this.viewDir.copy(cameraRelPos);
+      if (viewDir.lengthSq() > 1e-12) viewDir.normalize();
+      else viewDir.set(0, 0, 1);
       const dustLen = lenScene * 0.82;
 
       // puffs iónicos: eje anti-solar recto, pluma que se ensancha hacia fuera
